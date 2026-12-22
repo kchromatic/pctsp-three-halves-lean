@@ -1,6 +1,6 @@
 version: v0.4
 project:
-  name: Prize-Collecting TSP at and below Three Halves
+  name: Prize-Collecting TSP below 3/2
   authors: ["Morteza Alimi"]
   responsible_maintainers: ["Morteza Alimi"]
   license: Apache-2.0
@@ -17,7 +17,7 @@ classification:
   arxiv: [cs.DS, math.CO]
   msc2020: [90C27, 05C85, 03B35]
 sources:
-  - title: Prize-Collecting TSP at and below Three Halves
+  - title: Prize-Collecting TSP below 3/2
     authors: ["Morteza Alimi"]
     type: paper
     relationship: formalizes

@@ -1,4 +1,4 @@
-# Prize-Collecting TSP at and below Three Halves
+# Prize-Collecting TSP below 3/2
 
 **Morteza Alimi · University of Augsburg**
 

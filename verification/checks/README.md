@@ -1,6 +1,6 @@
 # Local verification on 22 December 2026
 
-The [checksum manifest](../../SHA256SUMS) identifies the files in this repository. All 568 Lean files, the build configuration, the dependency pins and the comparison configuration match the verified sources byte for byte. The logs below record the checks on those sources. The documentation, citation URL and location of the logs were updated for this distribution.
+The [checksum manifest](../../SHA256SUMS) identifies the files in this repository. The logs below record the checks on the [original snapshot](https://github.com/kchromatic/pctsp-three-halves-lean/tree/b993c5f19319a70652bed4b4059c342c53382061) before the paper was retitled. Of the 568 Lean files, 565 are byte-for-byte identical to the tested sources. Only the documentation headings changed in `Challenge.lean`, `Solution.lean` and `PCTSP/PaperV13.lean`. All definitions, theorem statements, proofs, build files, dependency pins and comparison settings are unchanged.
 
 ## Scope
 

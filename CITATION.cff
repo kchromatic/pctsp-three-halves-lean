@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the version of the Lean formalization you used."
-title: "Prize-Collecting TSP at and below Three Halves"
+title: "Prize-Collecting TSP below 3/2"
 type: software
 authors:
   - family-names: "Alimi"

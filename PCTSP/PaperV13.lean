@@ -5,7 +5,7 @@ public import PCTSP.RoutingPhiTimeV13
 @[expose] public section
 
 /-!
-# Prize-Collecting TSP at and below Three Halves
+# Prize-Collecting TSP below 3/2
 
 The baseline is unconditional. The strict theorem takes a timed metric-TSP
 rounder on an optimal subtour solution as its sole external mathematical input.

@@ -22,7 +22,7 @@ The definitions here use only Cslib and Mathlib imports.
 @[expose] public section
 
 /-!
-# Prize-collecting traveling salesman at and below three halves
+# Prize-Collecting TSP below 3/2
 
 The first guarantee is unconditional. The two strict improvements assume
 a polynomial-time algorithm for rounding an optimal metric TSP subtour
