@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: Prize-Collecting TSP at and below Three Halves
+  authors: ["Morteza Alimi"]
+  responsible_maintainers: ["Morteza Alimi"]
+  license: Apache-2.0
+  description: >-
+    A deterministic polynomial-time algorithm for the rooted prize-collecting
+    traveling salesman problem returns a closed walk of cost at most 3/2
+    times the value of every feasible real point of the degree-free cut
+    relaxation. The proof covers finite connected undirected multigraphs
+    with nonnegative rational costs and penalties. It also transfers a
+    polynomial-time metric TSP rounding guarantee of 3/2 minus epsilon to
+    a PCTSP guarantee of 3/2 minus epsilon cubed divided by 16. The strict
+    result and its specialization at epsilon equal to 10^(-36) are conditional.
+classification:
+  arxiv: [cs.DS, math.CO]
+  msc2020: [90C27, 05C85, 03B35]
+sources:
+  - title: Prize-Collecting TSP at and below Three Halves
+    authors: ["Morteza Alimi"]
+    type: paper
+    relationship: formalizes
+    location: Manuscript on the vertex cut relaxation, the three-halves algorithm and the transfer from metric TSP
+  - title: Binary rounding for the weighted tree augmentation Cut LP
+    authors: ["Morteza Alimi", "Jarosław Byrka", "Tobias Mömke"]
+    type: software
+    relationship: adapts
+    location: Uniform/Frontier at revision 6df0fc79ac653f3561065491e1ebe4af4421e2c4 of Alimi-Moemke-Research/wtap-lean
+    note: The reused modules supply general algorithms and running-time proofs. The WTAP approximation theorem is not a premise.
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean 4, Mathlib, Cslib, Cslib Frontier, leanexport, Comparator, Con-Ron and NanoDa
+      prompting_notes: >-
+        AI assistance under human research direction included Lean proof
+        construction and recovery, migration to the module system,
+        preparation of independent statements and verification.
+review:
+  status: agent-reviewed
+  notes: Local checks of statement correspondence, proof dependencies and axioms. No external review or registration is claimed.
+status:
+  scope: >-
+    The three targets cover vertex PCTSP, including the bit-time guarantee
+    for the same algorithm that returns the walk. The mixed-penalty and
+    fixed-terminal extensions in PaperV13 are outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - {declaration: PCTSP.Challenge.three_halves, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: PCTSP.Challenge.transfer, file: Solution.lean, comparator_config: comparator.json}
+    - {declaration: PCTSP.Challenge.at_kko, file: Solution.lean, comparator_config: comparator.json}
+fidelity:
+  divergences: >-
+    Costs and penalties are rational. LP comparators may be real. Each returned
+    walk is compared with all feasible LP points and all closed walks from
+    the depot. The metric TSP hypothesis receives an optimal rational subtour
+    point on a strictly positive off-diagonal metric with at least three cities.
+    The two orientations of a pair represent parallel undirected edges.
+    The rounder must be polynomial-time on the specified encodings. The proof
+    does not establish the external Karlin, Klein and Oveis Gharan theorem.
+    It does not claim that every implementation avoids solving an LP.

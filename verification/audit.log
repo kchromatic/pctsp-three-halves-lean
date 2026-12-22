@@ -1,0 +1,398 @@
+Checked 17603 declarations (11146 theorem declarations); axioms [Quot.sound, Classical.choice, propext]
+'PCTSP.Statement.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Statement.walk_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Growth.Next.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Matching.match_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Li.common_real_optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Edges.real_mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.strict_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.pctsp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.pctsp_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.pctsp_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Recovery.price_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.strict_pctsp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.mixed_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCTSP.Model.pctsp_real {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] (g : PCTSP.Graph V E)
+  (r : V) (c : E → ℚ) (π : V → ℚ) (conn : PCTSP.Model.Connected g) (hc : ∀ (e : E), 0 ≤ c e) (hp : ∀ (v : V), 0 ≤ π v) :
+  ∃ W n,
+    PCTSP.Model.Walk g r r W n ∧
+      ∀ (x : E → ℝ) (y : V → ℝ),
+        PCTSP.Model.RealFeasible g r x y → ↑(PCTSP.Model.value c π W n) ≤ 3 / 2 * PCTSP.Model.realLP c π y x
+PCTSP.Model.strict_pctsp {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] {ε : ℚ} (he : 0 < ε)
+  (he' : ε ≤ 1 / 2) (metric : PCTSP.Model.MetricRounding V ε) (g : PCTSP.Graph V E) (r : V) (c : E → ℚ) (π : V → ℚ)
+  (conn : PCTSP.Model.Connected g) (hc : ∀ (e : E), 0 ≤ c e) (hp : ∀ (v : V), 0 ≤ π v) :
+  ∃ W n,
+    PCTSP.Model.Walk g r r W n ∧
+      ∀ (x : E → ℚ) (y : V → ℚ),
+        PCTSP.Model.Feasible g r x y → PCTSP.Model.value c π W n ≤ (3 / 2 - ε ^ 3 / 24) * PCTSP.Model.lp c π y x
+PCTSP.Statement.three_halves {V E : Type} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] (a b : E → V) (r : V)
+  (c : E → ℚ) (π : V → ℚ)
+  (conn : ∀ (S : Finset V), S.Nonempty → S ≠ Finset.univ → ∃ e, a e ∈ S ∧ b e ∉ S ∨ b e ∈ S ∧ a e ∉ S)
+  (hc : ∀ (e : E), 0 ≤ c e) (hp : ∀ (v : V), 0 ≤ π v) :
+  ∃ W n,
+    PCTSP.Model.Walk { a := a, b := b } r r W n ∧
+      ∀ (x : E → ℝ) (y : V → ℝ),
+        (∀ (e : E), 0 ≤ x e) →
+          (∀ (v : V), 0 ≤ y v) →
+            (∀ (v : V), y v ≤ 1) →
+              y r = 1 →
+                (∀ (S : Finset V), r ∉ S → ∀ v ∈ S, 2 * y v ≤ ∑ e with a e ∈ S ∧ b e ∉ S ∨ b e ∈ S ∧ a e ∉ S, x e) →
+                  (∑ e, ↑(c e) * ↑(n e) + ∑ v, if v ∈ W then 0 else ↑(π v)) ≤
+                    3 / 2 * (∑ e, ↑(c e) * x e + ∑ v, (1 - y v) * ↑(π v))
+PCTSP.Model.MetricRounding (V : Type) [DecidableEq V] [Fintype V] (ε : ℚ) : Prop
+'PCTSP.TwinStep.forest_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Interpolation.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCTSP.TwoBudgets.strict_real {V E : Type} [Fintype V] [DecidableEq V] [Fintype E] [DecidableEq E] {ε : ℚ} (he : 0 < ε)
+  (he' : ε ≤ 1 / 2) (metric : PCTSP.Model.MetricRounding V ε) (g : PCTSP.Graph V E) (r : V) (c : E → ℚ) (π : V → ℚ)
+  (conn : PCTSP.Model.Connected g) (hc : ∀ (e : E), 0 ≤ c e) (hp : ∀ (v : V), 0 ≤ π v) :
+  ∃ W n,
+    PCTSP.Model.Walk g r r W n ∧
+      ∀ (x : E → ℝ) (y : V → ℝ),
+        PCTSP.Model.RealFeasible g r x y →
+          ↑(PCTSP.Model.value c π W n) ≤ (3 / 2 - ↑ε ^ 3 / 16) * PCTSP.Model.realLP c π y x
+PCTSP.TwoBudgets.mixed_gap {ε : ℚ} (he : 0 < ε) (he' : ε ≤ 1 / 2)
+  (metric : ∀ (A : Type) [inst : Fintype A] [inst_1 : DecidableEq A], PCTSP.Model.MetricRounding A ε) :
+  PCTSP.Edges.RealUniformMixed (3 / 2 - ε ^ 3 / 16)
+PCTSP.TwinStep.forest_rounding {V E : Type} [DecidableEq V] [Fintype V] [DecidableEq E] [Fintype E] {T : Finset V}
+  {U : Finset (Finset V)} {g : PCTSP.Graph V E} {l z : E → ℚ} {w : Finset V → ℚ}
+  (lam : ∀ A ∈ U, ∀ C ∈ U, A ⊆ C ∨ C ⊆ A ∨ Disjoint A C) (ht : ∀ A ∈ U, Disjoint T A)
+  (hf : PCTSP.Contraction.FreeInterior g U l) (hl : ∀ (e : E), 0 ≤ l e) (hw : ∀ C ∈ U, 0 ≤ w C)
+  (hz : PCTSP.EJ.Feas g T z) :
+  ∃ n J,
+    PCTSP.Interpolation.Execution g T l U w (PCTSP.TwinStep.clip z) n J ∧
+      n ≤ U.card + 1 ∧
+        ∃ Q ⊆ J,
+          PCTSP.Model.Join g T Q ∧
+            (∀ H ⊆ Q, (∀ (S : Finset V), Even (H ∩ g.cut S).card) → H = ∅) ∧
+              PCTSP.Model.score g l U w Q ≤ PCTSP.Interpolation.energy g l U w z
+'PCTSP.GrowthV6.supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.GrowthV6.parity_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.TransferV6.metric_from_all_city' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.TransferV6.strict_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Ordered.ordered_transfer_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Quota.rounding_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Quota.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Contraction.general_lift_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.pctsp_real_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.DiscountedV6.exact_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.DiscountedV6.real_rounding_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CutTreeV6.Certificate.no_violations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.EpigraphV6.Optimal.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.JoinSolverV6.minimize_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Growth.Next.ordered_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Interpolation.rounding_bit_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.WeightReduction.best_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.QuotaCounterexample.no_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Statement.three_halves_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.pctsp_real_epigraph_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.complete_from_tree_with_solver_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.complete_from_tree_epigraph_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Growth.Finished.first_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Growth.Finished.scan_v6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Scan.History.one_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.DiscountedV6.real_price_saddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.DiscountedV6.price_slack_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.EpigraphV6.optimum_of_polyhedron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Quota.rounding_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.MultiPortV6.capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Quota.energy_clamp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactTwins.compact_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactTwins.capped_fractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Growth.Next.sparse_full_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ExecutableLoopV6.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ReferenceDirectionV6.solve_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCTSP.Statement.three_halves_v6: v6 scan, accounting, epigraph and interpolation verified
+PCTSP.TransferV6.strict_expanded: v6 scan, accounting, epigraph and interpolation verified
+Variable-quota gadget, lifting and interpolation verified
+'PCTSP.RealQuotaV6.real_rounding_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.DiscountedV6.fractional_price_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FreeInteriorExampleV6.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FreeInteriorExampleV6.fractional_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactRootFlowV7.matrix_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactRootFlowV7.variable_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactRootFlowV7.row_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactRootFlowV7.rationalFlowExists_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactRootFlowV7.optimal_transfer_real_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ExecutableSupplementV7.supplementFromHistory_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.PointwiseV7.complete_from_rescans_with_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Model.PointwiseV7.strict_from_rescans_with_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactDirections.pickDirection_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.JoinBoxV7.integral_of_unique_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.JoinRayV7.all_rows_after_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.JoinRayV7.denominator_bound' depends on axioms: [propext]
+'PCTSP.JoinPrune.scan_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeJoinInput.polynomial_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeJoinInput.join_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeJoinInput.join_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeWalkSpec.native_matches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactLPSolverV8.GraphTape.solveGraphPrimal_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CompactLPSolverV8.GraphTape.solveGraphPrimal_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.NativeAssemblyV8.nativeRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.NativeAssemblyV8.nativeStrict_from_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeEuler.decode_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeEuler.decodePCTSP_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeEuler.decodePCTSP_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.NativeAssemblyV8.nativeRun_walkComparator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeCompactTape.solve_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimePipeline.uniform_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimePipeline.run_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimePipeline.run_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrictBudget.uniform_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+v9 uniform theorem uses the actual LP, growth, supplement, direction, interpolation, scan and route certificates.
+v9 conditional strict theorem uses actual first branch, metric input contract, cost selection, and machine time.
+'PCTSP.RuntimeStrictBudget.uniform_strict_at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMetricTour.run_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeDiscountedRound.uniform_rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeDiscountedSeparator.separateLinear_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeDiscountedOptimize.exists_solver_from_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeDiscountedOptimize.runStandalone_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLPFree.Reference.run_reference_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLPFree.run_exact_objective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainOracle.exact_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainOracle.exact_strict_at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainOracle.exact_mixed_at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainOracle.compressed_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMetricOutput.uniform_strict_at_kko_from_ordinary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCTSP.RuntimeMixed.uniform_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.compressed_tape_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeGrowthTape.Counted.fullW_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimePreprocess.Counted.prepareW_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+v10 dependency checks passed for PCTSP.RuntimeDiscountedRound.uniform_rounding
+v10 dependency checks passed for PCTSP.RuntimeMainOracle.exact_three_halves
+v10 dependency checks passed for PCTSP.RuntimeMainOracle.exact_strict_at_kko
+v10 dependency checks passed for PCTSP.RuntimeMainOracle.exact_mixed_at_kko
+v10 dependency checks passed for PCTSP.RuntimeMainOracle.compressed_three_halves
+'PCTSP.RuntimeLPFree.TightExample.actual_tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.uniform_lpFree_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.standalone_oracle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeOrdered.uniform_ordered_from_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ReverseTransfer.all_city_from_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaSeparator.separateLinear_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaSeparator.rowBits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMetricTour.uniform_matrix_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMetricTour.uniform_simple_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeSubtour.solve_real_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeSubtour.solveTree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeSubtour.strict_at_kko_from_rounder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainFeasibility.exact_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainFeasibility.exact_strict_at_kko_from_rounder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCTSP.RuntimeMainFeasibility.exact_mixed_at_kko_from_rounder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCTSP.RuntimeDiscountedOptimize.exists_laminarSolver_from_feasibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCTSP.RuntimeDiscountedOptimize.runStandalone_laminar_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaSeparator.exists_evenSolver_from_feasibility' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PCTSP.RuntimeQuotaSeparator.optimize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaSeparator.optimize_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaDirection.roundState_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMultiPortTape.compile_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMultiPortTape.solve_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.QuotaCounterexampleGeneral.arbitrary_drop_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FrankTardos.nativeCompress_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FrankTardos.rawFind_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.native_reference_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.native_compressed_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.native_standalone_feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLiBase.uniform_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLiRoute.uniform_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeTwoTerminalCoreV11.shortest_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeTwoTerminalDiscountV11.optimize_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeTwoTerminalDiscountV11.optimize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+v11 dependency checks passed for PCTSP.RuntimeMetricTour.uniform_matrix_three_halves
+v11 dependency checks passed for PCTSP.RuntimeMainFeasibility.exact_three_halves
+v11 dependency checks passed for PCTSP.RuntimeMainFeasibility.exact_strict_at_kko_from_rounder
+v11 dependency checks passed for PCTSP.RuntimeQuotaSeparator.optimize_spec
+v11 dependency checks passed for PCTSP.RuntimeStrong.native_reference_correct
+'PCTSP.FrankTardos.nativeCompress_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.native_uniform_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.native_uniform_standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+v11 native FT endpoint uses actual compressor correctness, runtime and exact-feasibility optimization.
+'PCTSP.CapacityV12.capacities_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.CapacityV12.capacities_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeRationalFeasV12.run_complete_of_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeRationalFeasV12.run_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeIntegerThreshold.separateInteger_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeThresholdNativeV12.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeThresholdNativeV12.solve_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainNativeV12.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainNativeV12.compressed_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainNativeV12.standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainNativeV12.strict_at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMainNativeV12.mixed_at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.phase_minimum_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FrankTardos.exists_countedReduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+v12 native approximation endpoint uses the actual timed rational feasibility and integer-grid recovery.
+'PCTSP.RuntimeStrong.exists_countedRun_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeNativeCountedV12.standalone_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeNativeCountedV12.growth_optimizer_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.phase_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.solveValue_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.outer_calls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.outer_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.solve_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.search_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMultiPortTape.native_join_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeStrong.runCap_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeMultiPortTape.capCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaDirection.nativeRound_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaDirection.nativeRound_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.QuotaCapacityV12.capacities_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.QuotaCapacityV12.capacities_distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.optimize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.optimize_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.nativeOptimize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeQuotaThresholdV12.nativeOptimize_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLPFree.Counted.native_full_counted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLPFree.Counted.native_counted_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeLPFree.Counted.fullCap_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PartialParity.partial_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PartialParity.correctParity_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PartialParity.correctParity_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.ProjectedBoxV12.forestRun_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.value_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.optimize_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.standalone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.counted_three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.strict_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RuntimeProjected.mixed_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Projected PCTSP uses the timed ordinary solver, guarded prices, forest recovery and counted compression.
+'PCTSP.FreeInteriorExampleV6.half_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FreeInteriorExampleV6.half_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FreeInteriorExampleV6.two_forests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.FreeInteriorExampleV6.projected_not_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.rooted_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.small_cut_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.cluster_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.basic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.mem_plans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Weave.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.multipath_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.strict_routing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.strict_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Phi.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Phi.refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.pattern_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.phi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.strict_phi' depends on axioms: [propext, Classical.choice, Quot.sound]
+Strict routing uses projected PCTSP, prefix tables and the junction refinement.
+'PCTSP.RoutingReduction.Tape.price_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.basic_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.basic_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.runPlan_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.rounds_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.build_pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.multi_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.strict_multi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.strict_ordered_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+def PCTSP.PaperV13.Vertex : ℚ → Prop :=
+fun α => ∃ A, PCTSP.RoutingReduction.Tape.TimedGraph A ∧ PCTSP.RoutingReduction.Certified A α
+def PCTSP.PaperV13.Mixed : ℚ → Prop :=
+fun β =>
+  ∃ A,
+    Turing.MultiTapeTM.ComputableInPolyTime A PCTSP.RuntimeMixed.inputEnc PCTSP.RuntimeMixed.outputEnc ∧
+      ∀ (p : PCTSP.RuntimeMixed.Input) (h : PCTSP.RuntimeMixed.InputValid p),
+        PCTSP.Model.Connected (PCTSP.RuntimeInputV9.typedGraph p.1 ⋯) → PCTSP.RuntimeMixed.Correct p h (A p) β
+def PCTSP.PaperV13.FixedTerminals : ℚ → Prop :=
+fun β =>
+  ∀ (k : ℕ),
+    (∃ f, PCTSP.RuntimeOrdered.MultiCorrect β k f ∧ PCTSP.RoutingReduction.Tape.Timed f) ∧
+      PCTSP.PaperV13.OrderedTours β k ∧
+        ∃ g, PCTSP.RoutingReduction.Tape.PhiCorrect β k g ∧ PCTSP.RoutingReduction.Tape.PhiTimed g
+def PCTSP.PaperV13.OrderedTours : ℚ → ℕ → Prop :=
+fun β k =>
+  ∃ B,
+    Turing.MultiTapeTM.ComputableInPolyTime (PCTSP.RuntimeOrdered.orderedRun B) PCTSP.RuntimeOrdered.orderedEnc
+        PCTSP.RuntimeOrdered.citiesEnc ∧
+      ∀ (N : ℕ) (d : Fin N → Fin N → ℚ) (π : Fin N → ℚ) (s : Fin N) (req : List (Fin N)),
+        PCTSP.Split.Metric d →
+          (∀ (v : Fin N), 0 ≤ π v) →
+            (s :: req).Nodup →
+              (s :: req).length ≤ k →
+                ∃ ys W n,
+                  PCTSP.RuntimeOrdered.orderedRun B (PCTSP.RuntimeOrdered.packOrder d π (s :: req)) =
+                      List.map Fin.val (s :: ys) ∧
+                    PCTSP.Ordered.Trace (PCTSP.Model.pairs (Fin N)) s s (s :: ys) n ∧
+                      req.Sublist ys ∧
+                        (s :: ys).Nodup ∧
+                          (s :: ys).toFinset = W ∧
+                            ∀ (U : Finset (Fin N)) (m : Fin N × Fin N → ℕ),
+                              PCTSP.Ordered.Simple s req U m →
+                                PCTSP.Model.value (PCTSP.Model.pairCost d) π W n ≤
+                                  β * PCTSP.Model.value (PCTSP.Model.pairCost d) π U m
+def PCTSP.RoutingReduction.Tape.PhiCorrect : ℚ → ℕ → PCTSP.RoutingReduction.Tape.PhiMachine → Prop :=
+fun ρ k g =>
+  ∀ (N : ℕ) (d : Fin N → Fin N → ℚ) (π : Fin N → ℚ) (I T : Finset (Fin N)) (P : Finset (Finset (Fin N))),
+    PCTSP.Split.Metric d →
+      (∀ (v : Fin N), 0 ≤ π v) →
+        I.card ≤ k →
+          I.Nonempty →
+            T ⊆ I →
+              Even T.card →
+                (∀ D ∈ P, D ⊆ I) →
+                  ∃ ps ys W n,
+                    g (PCTSP.RoutingReduction.Tape.phiPack d π I T P) =
+                        (PCTSP.RoutingReduction.Tape.demands ps, PCTSP.RoutingReduction.Tape.blocks ys) ∧
+                      PCTSP.RuntimeOrdered.PartRoutes ps ys W n ∧
+                        PCTSP.RoutingReduction.Phi I T P W n ∧
+                          ∀ (U : Finset (Fin N)) (m : Fin N × Fin N → ℕ),
+                            PCTSP.RoutingReduction.Phi I T P U m →
+                              PCTSP.Model.value (PCTSP.Model.pairCost d) π W n ≤
+                                ρ * PCTSP.Model.value (PCTSP.Model.pairCost d) π U m
+def PCTSP.RuntimeSubtour.GivenOptimalCorrect : ℚ → PCTSP.RuntimeSubtour.Rounder → Prop :=
+fun ε rounder =>
+  ∀ (n : ℕ) (d : Fin n → Fin n → ℚ) (r : Fin n) (q : Fin n × Fin n → ℚ),
+    ↑r = 0 →
+      2 < n →
+        PCTSP.Split.Metric d →
+          (∀ (a b : Fin n), a ≠ b → 0 < d a b) →
+            PCTSP.Split.Subtour Finset.univ q →
+              (∀ (z : Fin n × Fin n → ℚ),
+                  PCTSP.Split.Subtour Finset.univ z → PCTSP.Split.length d q ≤ PCTSP.Split.length d z) →
+                ∃ bs,
+                  rounder (PCTSP.RuntimeSubtour.packMatrix d, List.map q (PCTSP.RuntimeSubtour.enumE n)) =
+                      List.map Fin.val bs ∧
+                    PCTSP.RuntimeMetricOutput.lastCity r bs = r ∧
+                      (∀ (a : Fin n), a ∈ r :: bs) ∧
+                        PCTSP.RuntimeMetricOutput.metricTravel d r bs ≤ (3 / 2 - ε) * PCTSP.Split.length d q
+PCTSP.PaperV13.three_halves : PCTSP.PaperV13.Vertex (3 / 2)
+PCTSP.PaperV13.transfer {ε : ℚ} (he : 0 < ε) (hu : ε ≤ 1 / 2) {r : PCTSP.RuntimeSubtour.Rounder}
+  (hr : PCTSP.RuntimeSubtour.GivenOptimalCorrect ε r)
+  (ht :
+    Turing.MultiTapeTM.ComputableInPolyTime r PCTSP.RuntimeSubtour.givenInputEnc PCTSP.RuntimeMetricOutput.cityEnc) :
+  PCTSP.PaperV13.Vertex (3 / 2 - ε ^ 3 / 16) ∧
+    PCTSP.PaperV13.Mixed (3 / 2 - ε ^ 3 / 24) ∧ PCTSP.PaperV13.FixedTerminals (3 / 2 - ε ^ 3 / 24)
+PCTSP.PaperV13.at_kko {r : PCTSP.RuntimeSubtour.Rounder}
+  (hr : PCTSP.RuntimeSubtour.GivenOptimalCorrect PCTSP.Transfer.kko r)
+  (ht :
+    Turing.MultiTapeTM.ComputableInPolyTime r PCTSP.RuntimeSubtour.givenInputEnc PCTSP.RuntimeMetricOutput.cityEnc) :
+  PCTSP.PaperV13.Vertex (3 / 2 - 1 / 10 ^ 108 / 16) ∧
+    PCTSP.PaperV13.Mixed (3 / 2 - 1 / 10 ^ 108 / 24) ∧ PCTSP.PaperV13.FixedTerminals (3 / 2 - 1 / 10 ^ 108 / 24)
+'PCTSP.RoutingReduction.Tape.accepts_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.phi_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.phi_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.RoutingReduction.Tape.strict_phi_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PaperV13.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PaperV13.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PaperV13.at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.PaperV13.strict_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+PaperV13.at_kko uses the proved timed multipath reduction, ordered-tour conversion and encoded Φ solver.
+'PCTSP.Challenge.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Challenge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PCTSP.Challenge.at_kko' depends on axioms: [propext, Classical.choice, Quot.sound]
+PCTSP.Challenge.three_halves uses PCTSP.PaperV13.three_halves
+PCTSP.Challenge.transfer uses PCTSP.PaperV13.transfer
+PCTSP.Challenge.at_kko uses PCTSP.PaperV13.at_kko

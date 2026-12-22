@@ -1,0 +1,22 @@
+name = "pctsp"
+version = "13.0.0"
+defaultTargets = ["PCTSP"]
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "f18cfe4f675c142f9502e3cc33191ad2d4212ee0"
+
+[[lean_lib]]
+name = "PCTSP"
+moreLeanArgs = ["-DwarningAsError=false"]
+
+[[lean_lib]]
+name = "Uniform"
+globs = ["Uniform.Frontier.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

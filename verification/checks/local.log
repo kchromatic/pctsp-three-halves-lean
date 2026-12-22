@@ -1,0 +1,25 @@
+Trusted local preflight. This does not constitute a Palomar review.
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+PalomarSubmission 44e9b92236abf993fa0e97c7d01046bd661a8d61 (configuration and checker parsers)
+Compared theorems: PCTSP.Challenge.three_halves, PCTSP.Challenge.transfer, PCTSP.Challenge.at_kko
+build started
+build exit=0 after 2.1s
+canonical started
+canonical exit=0 after 1.3s
+export-challenge started
+export-challenge exit=0 after 3.1s
+challenge bytes=33367816 sha256=60685fc278bfe5002bd6280856d802e0696aab9490eba44ab1d28dd30526b726
+export-solution started
+export-solution exit=0 after 27.4s
+solution bytes=343438146 sha256=5e4e136d2aa3d687012dd6f1bebe4a3fdf8c4be68961f2586add9c63a5baa82a
+Comparator uses only the two trusted local exports here. Lake bubblewrap is disabled.
+comparator started
+comparator exit=0 after 69.1s
+Comparator: accepted
+con-ron started
+con-ron exit=0 after 14.2s
+con-ron: accepted (complete)
+nanoda started
+nanoda exit=0 after 25.4s
+nanoda: accepted (complete)
+Done.

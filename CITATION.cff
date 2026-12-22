@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the version of the Lean formalization you used."
+title: "Prize-Collecting TSP at and below Three Halves"
+type: software
+authors:
+  - family-names: "Alimi"
+    given-names: "Morteza"
+license: Apache-2.0
+repository-code: "https://github.com/kchromatic/pctsp-three-halves-lean"
+abstract: >-
+  Lean 4 formalization of a deterministic polynomial-time 3/2-approximation
+  for the prize-collecting traveling salesman problem relative to the
+  degree-free cut relaxation. The proof also gives a conditional transfer
+  of strict improvements from metric TSP and formalizes extensions to
+  mixed penalties and fixed-terminal routing.
+keywords:
+  - prize-collecting traveling salesman problem
+  - approximation algorithms
+  - integrality gap
+  - cut relaxation
+  - Lean 4

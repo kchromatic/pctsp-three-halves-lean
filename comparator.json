@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PCTSP.Challenge.three_halves",
+    "PCTSP.Challenge.transfer",
+    "PCTSP.Challenge.at_kko"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

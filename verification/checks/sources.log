@@ -1,0 +1,29 @@
+Metadata valid, target names agree. Manifest packages: 11
+CITATION.cff valid against the Citation File Format 1.2.0 schema.
+Palomar source checks {'schema_version': 1, 'module_required': True, 'maximum_lines': 10000, 'files_checked': 568}
+Lean module headers checked: 568
+Longest Lean source: (1103, 'Audit.lean')
+Project modules reached by PCTSP: 563
+Project modules reached by Solution: 492
+Challenge: 217 lines, 9212 bytes
+Challenge imports: ['Cslib.Computability.Encoding.Basic', 'Cslib.Computability.Machines.Turing.MultiTape.Deterministic', 'Cslib.Foundations.Data.Nat.PolynomialBound', 'Mathlib.Algebra.Order.BigOperators.Group.Finset', 'Mathlib.Basic.Real.Basic', 'Mathlib.Data.Fintype.BigOperators', 'Mathlib.Data.Fintype.Prod', 'Mathlib.Data.List.GetD']
+Compared declarations: ['PCTSP.Challenge.three_halves', 'PCTSP.Challenge.transfer', 'PCTSP.Challenge.at_kko']
+No challenge dependency in solution or root build.
+Origin: source-based
+
+All 109 Uniform modules match the public WTAP revision 6df0fc79ac653f3561065491e1ebe4af4421e2c4
+Verified archive revision 34f029c3662d55f9d83b8231c636030769aaa555 Cli
+Verified archive revision bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c LeanSearchClient
+Verified archive revision 18f91fdfbd847b5caa9f53cab0431d61a070bb7e Qq
+Verified archive revision ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2 aesop
+Verified archive revision 18769424d1fbdc9c879be31a1c59d2f3aa5622b1 batteries
+Verified archive revision 563b555c8d96cd552e9943adf7bf560801c12603 cslib
+Verified archive revision f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4 importGraph
+Verified archive revision b19a33db3379b26e9dd8e640ee93c4f0548fca0a mathlib
+Verified archive revision a8bf4891aaf66ddc65658bd750547a9bf92d24e9 plausible
+Verified archive revision b73b2425e20b658d63cd5ae2ed30be6348834470 proofwidgets
+Verified archive revision f18cfe4f675c142f9502e3cc33191ad2d4212ee0 cslib-frontier
+mathlib agrees on the toolchain and all 8 transitive pins.
+cslib agrees on the toolchain and all 9 transitive pins.
+PalomarSubmission revision 44e9b92236abf993fa0e97c7d01046bd661a8d61
+PaperV13.lean matches the pre-migration manuscript theorem file after the module header.

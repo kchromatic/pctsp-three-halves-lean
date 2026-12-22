@@ -1,0 +1,17 @@
+Prize-Collecting TSP at and below Three Halves
+Morteza Alimi
+
+Uniform/Frontier contains 109 files from the Lean formalization of
+Binary rounding for the weighted tree augmentation Cut LP
+by Morteza Alimi, Jarosław Byrka and Tobias Mömke.
+https://github.com/Alimi-Moemke-Research/wtap-lean/tree/6df0fc79ac653f3561065491e1ebe4af4421e2c4/Uniform/Frontier
+These files are reproduced unchanged under the Apache License 2.0.
+The source revision and individual Git blob IDs appear in wtap_source_manifest.json.
+
+The machine-time predicate and the unary, signed and rational encodings
+in Challenge.lean and Solution.lean adapt CslibFrontier definitions.
+Copyright (c) 2026 Christian Reitwiessner, Samuel Schlesinger. All rights reserved.
+Upstream authors include Christian Reitwiessner, Samuel Schlesinger and Karn Seth.
+https://github.com/cslib-community/cslib-frontier/tree/f18cfe4f675c142f9502e3cc33191ad2d4212ee0/CslibFrontier/Computability/Machines/Turing/MultiTape
+The versions here use Cslib's canonical machine semantics and encoding
+primitives directly. The upstream material is under the Apache License 2.0.

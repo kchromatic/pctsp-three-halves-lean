@@ -1,0 +1,4 @@
+Identical imported theorem finProdFinEquiv.eq_1 in PCTSP.RuntimeMixedInputV10, replaying under PCTSPVerificationReplay.PCTSP.RuntimeMixedInputV10.finProdFinEquiv.eq_1.
+Runtime recursion helpers: 111; all logical originals included.
+Kernel replay passed: 17603 distinct safe declarations.
+Checked 17731 declarations including repeated module-local proofs.
